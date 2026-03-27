@@ -1,0 +1,521 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern 3D Navigation Design System
+All colors MUST be HSL for consistency.
+*/
+
+@layer base {
+  :root {
+    --background: 220 30% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 25% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 25% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 259 94% 65%;
+    --primary-foreground: 210 40% 98%;
+    --primary-dark: 259 94% 55%;
+    --primary-light: 259 94% 75%;
+
+    --secondary: 220 25% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 197 100% 60%;
+    --accent-foreground: 220 30% 5%;
+    --accent-dark: 197 100% 50%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 15%;
+    --ring: 259 94% 65%;
+
+    /* 3D Navigation Specific Colors */
+    --nav-bg: 220 25% 8%;
+    --nav-gradient-start: 220 30% 10%;
+    --nav-gradient-end: 220 20% 6%;
+    --nav-item-hover: 259 94% 65%;
+    --nav-item-active: 197 100% 60%;
+    --nav-shadow-light: 259 94% 65%;
+    --nav-shadow-dark: 220 30% 3%;
+    --dropdown-bg: 220 25% 8%;
+    --dropdown-shadow: 220 30% 2%;
+
+    /* 3D Effects */
+    --shadow-3d-light: 0 4px 8px hsl(var(--nav-shadow-light) / 0.3), 0 2px 4px hsl(var(--nav-shadow-light) / 0.2);
+    --shadow-3d-medium: 0 8px 16px hsl(var(--nav-shadow-dark) / 0.4), 0 4px 8px hsl(var(--nav-shadow-dark) / 0.3);
+    --shadow-3d-heavy: 0 12px 24px hsl(var(--nav-shadow-dark) / 0.5), 0 6px 12px hsl(var(--nav-shadow-dark) / 0.4);
+    --shadow-dropdown: 0 10px 30px hsl(var(--dropdown-shadow) / 0.6), 0 5px 15px hsl(var(--dropdown-shadow) / 0.4);
+    --shadow-glow: 0 0 20px hsl(var(--nav-shadow-light) / 0.4);
+
+    /* Gradients */
+    --gradient-nav: linear-gradient(135deg, hsl(var(--nav-gradient-start)), hsl(var(--nav-gradient-end)));
+    --gradient-button: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-dark)));
+    --gradient-hover: linear-gradient(135deg, hsl(var(--nav-item-hover)), hsl(var(--accent)));
+
+    /* Animations */
+    --transition-3d: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer components {
+
+  /* 3D Perspective and Transform Utilities */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .perspective-1500 {
+    perspective: 1500px;
+  }
+
+  .transform-gpu {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+
+  /* 3D Card Flip Utilities */
+  .transform-style-preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  /* 3D Rotation Classes */
+  .rotate-x-5 {
+    transform: rotateX(5deg);
+  }
+
+  .rotate-x-12 {
+    transform: rotateX(12deg);
+  }
+
+  .rotate-y-3 {
+    transform: rotateY(3deg);
+  }
+
+  .rotate-y-5 {
+    transform: rotateY(5deg);
+  }
+
+  .rotate-y-6 {
+    transform: rotateY(6deg);
+  }
+
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+
+  /* Enhanced Card 3D Container */
+  .card-3d-container {
+    transform-style: preserve-3d;
+    transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card-3d-container:hover {
+    transform: scale3d(1.05, 1.05, 1.05) translateY(-2rem) rotateX(5deg) rotateY(5deg);
+  }
+
+  /* Advanced Animation Keyframes */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+
+    25% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+
+    50% {
+      transform: translateY(-20px) rotate(0deg);
+    }
+
+    75% {
+      transform: translateY(-10px) rotate(-1deg);
+    }
+  }
+
+  @keyframes gradient-shift {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsl(var(--nav-item-hover) / 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 40px hsl(var(--nav-item-hover) / 0.6);
+    }
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-2rem) scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes flip-in {
+    from {
+      transform: rotateY(-180deg);
+      opacity: 0;
+    }
+
+    to {
+      transform: rotateY(0deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes flip-out {
+    from {
+      transform: rotateY(0deg);
+      opacity: 1;
+    }
+
+    to {
+      transform: rotateY(180deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes popup-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+
+    50% {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    70% {
+      transform: scale(0.9);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Checkmark animation */
+  @keyframes checkmark-stroke {
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Animation Classes */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-flip-in {
+    animation: flip-in 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animate-flip-out {
+    animation: flip-out 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animate-popup-scale-in {
+    animation: popup-scale-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  .animate-bounce-in {
+    animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  /* Enhanced Hover Effects */
+  .hover-lift {
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .hover-tilt {
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .hover-tilt:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateY(-10px);
+  }
+
+  /* Enhanced Card Hover Effects */
+  .hover-slide-right {
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .hover-slide-right:hover {
+    transform: translateX(8px);
+  }
+
+  .hover-slide-left {
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .hover-slide-left:hover {
+    transform: translateX(-8px);
+  }
+
+  /* Glass Morphism Effects */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-card-dark {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Fixed navbar blur effect */
+  .navbar-blur {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Responsive 3D Effects */
+  @media (max-width: 768px) {
+    .card-3d-container:hover {
+      transform: scale3d(1.02, 1.02, 1.02) translateY(-1rem);
+    }
+
+    .perspective-1000 {
+      perspective: 800px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .card-3d-container,
+    .animate-float,
+    .animate-gradient-shift,
+    .animate-pulse-glow,
+    .animate-spin-slow,
+    .animate-flip-in,
+    .animate-flip-out,
+    .animate-popup-scale-in,
+    .animate-bounce-in {
+      animation: none;
+      transition: none;
+    }
+
+    .card-3d-container:hover {
+      transform: scale(1.02) translateY(-0.5rem);
+    }
+
+    .rotate-y-180 {
+      transform: none;
+    }
+
+    .transform-style-preserve-3d {
+      transform-style: flat;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    padding-top: 0;
+    /* Remove default padding since we'll handle it per page */
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--nav-item-hover));
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1) translate(-50%, 0);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1) translate(-50%, 0);
+  }
+}
+
+@keyframes flowing-line {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+.animate-flowing-line {
+  animation: flowing-line 3s linear infinite;
+  background-size: 100% 200%;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
